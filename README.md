@@ -62,6 +62,15 @@ Run from a Visual Studio Developer PowerShell:
 .\test.ps1
 ```
 
+Package the x64 release executables:
+
+```powershell
+.\pack.ps1 -Version 0.0.1
+```
+
+This creates `release\wassup-win-x64.zip` and
+`release\minwin-win-x64.zip`, each containing its corresponding `*.exe`.
+
 [`minwin.c`](minwin.c) is the baseline: an extremely minimal no-CRT Windows GUI app with one
 blank window and no controls. Its 117-byte icon is included, yet `minwin.exe` is
 only 2,688 bytes.
