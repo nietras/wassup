@@ -1,0 +1,27 @@
+#include <winver.h>
+#include "resources.h"
+
+IDI_APP ICON "minwin.ico"
+
+1 VERSIONINFO
+FILEVERSION APP_VERSION_NUMBERS
+PRODUCTVERSION APP_VERSION_NUMBERS
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "minwin"
+            VALUE "FileVersion", APP_VERSION_STRING
+            VALUE "OriginalFilename", "minwin.exe"
+            VALUE "ProductName", "minwin"
+            VALUE "ProductVersion", APP_VERSION_STRING
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", RESOURCE_LANGUAGE, RESOURCE_CODEPAGE
+    END
+END

@@ -1,1 +1,69 @@
-# whassup
+﻿# wassup - Windows Application Startup System Usage Profiler
+
+`wassup`?! A tiny (~15 KB) startup profiler written in C ([`wassup.c`](wassup.c)
+without C runtime) for measuring how long Windows GUI apps take to become ready.
+Tastefully vibe coded.
+
+⭐ Please star this project if you like it. ⭐
+
+[![Wassup?](https://media.giphy.com/media/MI4BWxZhZjnvXot8JT/giphy-downsized.gif)](https://media.giphy.com/media/MI4BWxZhZjnvXot8JT/giphy-downsized.gif)
+
+It also grabs the target's handle, thread, module, memory, and I/O usage
+snapshot. (No beer required.)
+
+To define a lower bound repository includes a `minwin.exe` baseline, an
+extremely minimal (~3 KB) no-CRT Windows GUI app with one blank window and no
+controls, yet features a minimal file and window icon (like `wassup`).
+
+## Usage
+
+```powershell
+.\wassup.exe -- notepad.exe
+.\wassup.exe -n 5 --kill -- "C:\Path With Spaces\App.exe" "quoted argument"
+.\wassup.exe -n 3 -t 15 -- my-app.exe /some-argument
+```
+
+Example output:
+
+```text
+# .\minwin.exe
+
+| Run  | Status  | ReadyUs | Handles | Threads | Modules | PrivateBytes | WorkingSetBytes | ReadBytes | WriteBytes | ReadOps | WriteOps | Pid    | Association | Win32Error |
+| ---: | :------ | ------: | ------: | ------: | ------: | -----------: | --------------: | --------: | ---------: | ------: | -------: | -----: | :---------- | ---------: |
+|    1 | Success |   10566 |      87 |       4 |      18 |      5423104 |         8208384 |      3366 |          0 |       1 |        0 |  14396 | Direct      |          - |
+|    2 | Success |    7869 |      87 |       4 |      18 |      5410816 |         8208384 |         0 |          0 |       0 |        0 |  17540 | Direct      |          - |
+|    3 | Success |    7804 |      87 |       4 |      18 |      5427200 |         8216576 |         0 |          0 |       0 |        0 |  17412 | Direct      |          - |
+|    4 | Success |    7907 |      87 |       4 |      18 |      5427200 |         8204288 |         0 |          0 |       0 |        0 |   5928 | Direct      |          - |
+|    5 | Success |    8647 |      87 |       4 |      18 |      5414912 |         8216576 |         0 |          0 |       0 |        0 |  16884 | Direct      |          - |
+| Min  |       - |    7804 |      87 |       4 |      18 |      5410816 |         8204288 |         0 |          0 |       0 |        0 |      - |           - |          - |
+| Mean |       - |    8558 |      87 |       4 |      18 |      5420646 |         8210841 |       673 |          0 |       0 |        0 |      - |           - |          - |
+| Max  |       - |   10566 |      87 |       4 |      18 |      5427200 |         8216576 |      3366 |          0 |       1 |        0 |      - |           - |          - |
+```
+
+Options: `-n/--runs` 1-1024, `-t/--timeout` 1-3600 seconds, `-k/--kill`, `--help`. Keep `--` before the target command.
+
+## Readiness and safety
+
+- Associates readiness with the launched process, job-managed descendants, or a
+  same-image handoff.
+- `--kill` terminates only new processes, never one that existed before launch.
+- Launch-to-readiness includes the brief job assignment and resume step. It
+  measured 11-22 us locally and is observed from window events, not the physical
+  display.
+
+Some existing job restrictions can prevent the target from launching.
+
+## Build and test
+
+Run from a Visual Studio Developer PowerShell:
+
+```powershell
+.\build.ps1
+.\test.ps1
+```
+
+[`minwin.c`](minwin.c) is the baseline: an extremely minimal no-CRT Windows GUI app with one
+blank window and no controls. Its 117-byte icon is included, yet `minwin.exe` is
+only 2,688 bytes.
+
+`test.ps1` profiles this baseline first, then the installed apps it finds.

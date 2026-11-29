@@ -1,0 +1,10 @@
+#ifndef RESOURCES_H
+#define RESOURCES_H
+
+#define IDI_APP 101
+#define APP_VERSION_NUMBERS 0,0,1,0
+#define APP_VERSION_STRING "0.0.1"
+#define RESOURCE_LANGUAGE 0x0409
+#define RESOURCE_CODEPAGE 1200
+
+#endif
