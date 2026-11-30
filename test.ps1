@@ -1,6 +1,6 @@
 Push-Location $PSScriptRoot
 try {
-    $apps = @('.\minwin.exe', 'notepad.exe', 'mspaint.exe') |
+    $apps = @('.\minwin.exe', 'winver.exe', 'notepad.exe', 'mspaint.exe') |
         Where-Object { Get-Command $_ -ErrorAction SilentlyContinue }
     if ($apps.Count -eq 0) {
         throw 'No supported Windows apps were found.'
