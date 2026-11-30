@@ -59,6 +59,13 @@ Options: `-n/--runs` 1-1024, `-t/--timeout` 1-3600 seconds, `-k/--kill`, `--help
 
 Some existing job restrictions can prevent the target from launching.
 
+## Unsupported targets
+
+Packaged Windows apps reached through a different-image launcher are not
+currently associated with the launched command. For example, Windows 11
+`calc.exe` hands off to the packaged Calculator app, which means `wassup` cannot
+reliably find its readiness window with the current process/job matching.
+
 ## Build and test
 
 Run from a Visual Studio Developer PowerShell:
