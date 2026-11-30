@@ -44,12 +44,18 @@ Options: `-n/--runs` 1-1024, `-t/--timeout` 1-3600 seconds, `-k/--kill`, `--help
 
 ## Readiness and safety
 
-- Associates readiness with the launched process, job-managed descendants, or a
-  same-image handoff.
+- Readiness means a visible, top-level, unowned window has been observed for the
+  launched process, a job-managed descendant, or a qualifying same-image
+  handoff. Detection comes from window show/foreground events and periodic
+  window enumeration delivered through `wassup`'s own message pump, after job
+  assignment and resume. There is no check of the target's message pump,
+  input-idle state, or window responsiveness.
+- This is **not** a measurement of when pixels reach the display, when the
+  window finishes rendering, or when the application is usable; it only
+  measures when Windows exposes a qualifying window event.
 - `--kill` terminates only new processes, never one that existed before launch.
 - Launch-to-readiness includes the brief job assignment and resume step. It
-  measured 11-22 us locally and is observed from window events, not the physical
-  display.
+  measured 11-22 us locally for the minimal baseline.
 
 Some existing job restrictions can prevent the target from launching.
 
