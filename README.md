@@ -75,14 +75,15 @@ Run from a Visual Studio Developer PowerShell:
 .\test.ps1
 ```
 
-Package the x64 release executables:
+Package the release executables for the active compiler architecture:
 
 ```powershell
 .\pack.ps1
 ```
 
 This creates `release\wassup-win-x64.zip` and
-`release\minwin-win-x64.zip`, each containing its corresponding `*.exe`.
+`release\minwin-win-x64.zip` for an x64 build, or the corresponding
+`win-arm64.zip` files for an ARM64 build.
 
 [`minwin.c`](minwin.c) is the baseline: an extremely minimal no-CRT Windows GUI app with one
 blank window and no controls. Its 117-byte icon is included, yet `minwin.exe` is

@@ -5,6 +5,7 @@ try {
     $releaseDirectory = Join-Path $PWD 'release'
     New-Item -ItemType Directory -Force -Path $releaseDirectory | Out-Null
     $version = $null
+    $architecture = $null
 
     foreach ($artifact in $artifacts) {
         $executablePath = Join-Path $PWD "$artifact.exe"
@@ -37,11 +38,21 @@ try {
             $stream.Dispose()
         }
 
-        if ($machine -ne 0x8664) {
-            throw "$artifact.exe is not an x64 executable."
+        $executableArchitecture = if ($machine -eq 0x8664) {
+            'x64'
+        } elseif ($machine -eq 0xAA64) {
+            'arm64'
+        } else {
+            throw "$artifact.exe uses unsupported PE machine type 0x$($machine.ToString('X4'))."
         }
 
-        $archivePath = Join-Path $releaseDirectory "$artifact-win-x64.zip"
+        if ($null -eq $architecture) {
+            $architecture = $executableArchitecture
+        } elseif ($executableArchitecture -ne $architecture) {
+            throw "$artifact.exe targets $executableArchitecture, expected $architecture."
+        }
+
+        $archivePath = Join-Path $releaseDirectory "$artifact-win-$architecture.zip"
         Compress-Archive -LiteralPath $executablePath -DestinationPath $archivePath -Force
         Write-Output "Created $archivePath"
     }
