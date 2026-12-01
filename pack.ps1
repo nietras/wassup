@@ -1,13 +1,10 @@
-param(
-    [string] $Version = '0.0.1'
-)
-
 $artifacts = @('wassup', 'minwin')
 
 Push-Location $PSScriptRoot
 try {
     $releaseDirectory = Join-Path $PWD 'release'
     New-Item -ItemType Directory -Force -Path $releaseDirectory | Out-Null
+    $version = $null
 
     foreach ($artifact in $artifacts) {
         $executablePath = Join-Path $PWD "$artifact.exe"
@@ -16,8 +13,10 @@ try {
         }
 
         $fileVersion = (Get-Item -LiteralPath $executablePath).VersionInfo.FileVersion
-        if ($fileVersion -ne $Version) {
-            throw "$artifact.exe has version '$fileVersion', expected '$Version'."
+        if ($null -eq $version) {
+            $version = $fileVersion
+        } elseif ($fileVersion -ne $version) {
+            throw "$artifact.exe has version '$fileVersion', expected '$version'."
         }
 
         $stream = [IO.File]::OpenRead($executablePath)

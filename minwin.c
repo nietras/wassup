@@ -2,6 +2,11 @@
 #include <windows.h>
 #include "resources.h"
 
+enum {
+    WindowWidth = 256,
+    WindowHeight = 64
+};
+
 static const WCHAR windowClassName[] = L"minwin";
 
 static LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lParam)
@@ -38,8 +43,8 @@ void __stdcall main(void)
         WS_OVERLAPPEDWINDOW,
         CW_USEDEFAULT,
         CW_USEDEFAULT,
-        CW_USEDEFAULT,
-        CW_USEDEFAULT,
+        WindowWidth,
+        WindowHeight,
         NULL,
         NULL,
         instance,

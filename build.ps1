@@ -1,14 +1,23 @@
+$version = '0.0.2'
+$versionParts = $version.Split('.')
+if ($versionParts.Count -ne 3) {
+    throw "Version '$version' must contain major, minor, and patch components."
+}
+
+$resourceOptions = @(
+    "/dAPP_VERSION_MAJOR=$($versionParts[0])",
+    "/dAPP_VERSION_MINOR=$($versionParts[1])",
+    "/dAPP_VERSION_PATCH=$($versionParts[2])"
+)
+
 $compilerOptions = @(
-    '/nologo', '/O1', '/GS-', '/Gs1048576', '/Zl', '/Oi-', '/std:c17', '/Wall',
+    '/nologo', '/O1', '/GS-', '/Zl', '/Oi-', '/std:c17', '/Wall',
     '/wd4711', '/wd4820', '/wd5045',
     '/external:anglebrackets', '/external:W3'
 )
-# wassup uses one thread and fixed stack buffers below 1 MiB, so commit the full
-# stack and avoid chkstk.obj while retaining the dependency-free executable.
 $linkerOptions = @(
-    '/ENTRY:main', '/NODEFAULTLIB', '/MACHINE:X64', '/DYNAMICBASE',
-    '/NXCOMPAT', '/ALIGN:16', '/IGNORE:4108', '/OPT:REF', '/OPT:ICF',
-    '/STACK:1048576,1048576'
+    '/ENTRY:main', '/NODEFAULTLIB', '/DYNAMICBASE',
+    '/NXCOMPAT', '/ALIGN:16', '/IGNORE:4108', '/OPT:REF', '/OPT:ICF'
 )
 $libraries = @('kernel32.lib', 'user32.lib', 'psapi.lib')
 
@@ -18,18 +27,21 @@ try {
         throw 'cl.exe was not found. Run this script from a Visual Studio Developer PowerShell.'
     }
 
-    & rc.exe /nologo /fo wassup.res wassup.rc
+    & rc.exe /nologo @resourceOptions /fo wassup.res wassup.rc
     if (-not $?) {
         throw 'wassup resource compilation failed.'
     }
 
-    & cl.exe @compilerOptions wassup.c /link @linkerOptions /SUBSYSTEM:CONSOLE `
+    # wassup uses one thread and fixed stack buffers below 1 MiB, so commit the
+    # full stack and avoid chkstk.obj while retaining the dependency-free executable.
+    & cl.exe @compilerOptions /Gs1048576 wassup.c /link @linkerOptions `
+        /STACK:1048576,1048576 /SUBSYSTEM:CONSOLE `
         @libraries wassup.res
     if (-not $?) {
         throw 'wassup compilation failed.'
     }
 
-    & rc.exe /nologo /fo minwin.res minwin.rc
+    & rc.exe /nologo @resourceOptions /fo minwin.res minwin.rc
     if (-not $?) {
         throw 'minwin resource compilation failed.'
     }

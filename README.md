@@ -78,7 +78,7 @@ Run from a Visual Studio Developer PowerShell:
 Package the x64 release executables:
 
 ```powershell
-.\pack.ps1 -Version 0.0.1
+.\pack.ps1
 ```
 
 This creates `release\wassup-win-x64.zip` and
