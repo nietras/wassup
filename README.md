@@ -23,21 +23,21 @@ controls, yet features a minimal file and window icon (like `wassup`).
 .\wassup.exe -n 3 -t 15 -- my-app.exe /some-argument
 ```
 
-Example output:
+Example output for `.\wassup.exe -n 5 -k -- .\minwin.exe`:
 
 ```text
 # .\minwin.exe
 
 | Run  | Status  | ReadyUs | Handles | Threads | Modules | PrivateBytes | WorkingSetBytes | ReadBytes | WriteBytes | ReadOps | WriteOps | Pid    | Association | Win32Error |
 | ---: | :------ | ------: | ------: | ------: | ------: | -----------: | --------------: | --------: | ---------: | ------: | -------: | -----: | :---------- | ---------: |
-|    1 | Success |   10566 |      87 |       4 |      18 |      5423104 |         8208384 |      3366 |          0 |       1 |        0 |  14396 | Direct      |          - |
-|    2 | Success |    7869 |      87 |       4 |      18 |      5410816 |         8208384 |         0 |          0 |       0 |        0 |  17540 | Direct      |          - |
-|    3 | Success |    7804 |      87 |       4 |      18 |      5427200 |         8216576 |         0 |          0 |       0 |        0 |  17412 | Direct      |          - |
-|    4 | Success |    7907 |      87 |       4 |      18 |      5427200 |         8204288 |         0 |          0 |       0 |        0 |   5928 | Direct      |          - |
-|    5 | Success |    8647 |      87 |       4 |      18 |      5414912 |         8216576 |         0 |          0 |       0 |        0 |  16884 | Direct      |          - |
-| Min  |       - |    7804 |      87 |       4 |      18 |      5410816 |         8204288 |         0 |          0 |       0 |        0 |      - |           - |          - |
-| Mean |       - |    8558 |      87 |       4 |      18 |      5420646 |         8210841 |       673 |          0 |       0 |        0 |      - |           - |          - |
-| Max  |       - |   10566 |      87 |       4 |      18 |      5427200 |         8216576 |      3366 |          0 |       1 |        0 |      - |           - |          - |
+|    1 | Success |   12058 |      87 |       4 |      18 |      1314816 |         8208384 |      3456 |          0 |       1 |        0 |   2344 | Direct      |          - |
+|    2 | Success |    8559 |      87 |       4 |      18 |      1323008 |         8220672 |         0 |          0 |       0 |        0 |  22804 | Direct      |          - |
+|    3 | Success |    8178 |      87 |       4 |      18 |      1323008 |         8228864 |         0 |          0 |       0 |        0 |  35920 | Direct      |          - |
+|    4 | Success |    8084 |      87 |       4 |      18 |      1331200 |         8220672 |         0 |          0 |       0 |        0 |  34280 | Direct      |          - |
+|    5 | Success |    8664 |      87 |       4 |      18 |      1318912 |         8216576 |         0 |          0 |       0 |        0 |   9808 | Direct      |          - |
+| Min  |       - |    8084 |      87 |       4 |      18 |      1314816 |         8208384 |         0 |          0 |       0 |        0 |      - |           - |          - |
+| Mean |       - |    9108 |      87 |       4 |      18 |      1322188 |         8219033 |       691 |          0 |       0 |        0 |      - |           - |          - |
+| Max  |       - |   12058 |      87 |       4 |      18 |      1331200 |         8228864 |      3456 |          0 |       1 |        0 |      - |           - |          - |
 ```
 
 Options: `-n/--runs` 1-1024, `-t/--timeout` 1-3600 seconds, `-k/--kill`, `--help`. Keep `--` before the target command.
