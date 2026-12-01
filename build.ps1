@@ -51,6 +51,12 @@ try {
     if (-not $?) {
         throw 'minwin compilation failed.'
     }
+
+    & cl.exe @compilerOptions mincli.c /link @linkerOptions /SUBSYSTEM:CONSOLE `
+        kernel32.lib
+    if (-not $?) {
+        throw 'mincli compilation failed.'
+    }
 }
 finally {
     Pop-Location
