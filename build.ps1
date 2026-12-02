@@ -1,4 +1,4 @@
-$version = '0.0.2'
+$version = '0.0.3'
 $versionParts = $version.Split('.')
 if ($versionParts.Count -ne 3) {
     throw "Version '$version' must contain major, minor, and patch components."
@@ -39,6 +39,17 @@ try {
         @libraries wassup.res
     if (-not $?) {
         throw 'wassup compilation failed.'
+    }
+
+    & rc.exe /nologo @resourceOptions /fo whenup.res whenup.rc
+    if (-not $?) {
+        throw 'whenup resource compilation failed.'
+    }
+
+    & cl.exe @compilerOptions whenup.c /link @linkerOptions /SUBSYSTEM:CONSOLE `
+        kernel32.lib user32.lib dwmapi.lib whenup.res
+    if (-not $?) {
+        throw 'whenup compilation failed.'
     }
 
     & rc.exe /nologo @resourceOptions /fo minwin.res minwin.rc

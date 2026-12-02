@@ -66,6 +66,53 @@ currently associated with the launched command. For example, Windows 11
 `calc.exe` hands off to the packaged Calculator app, which means `wassup` cannot
 reliably find its readiness window with the current process/job matching.
 
+## whenup - Windows Hotkey Event-to-Notification UI Profiler
+
+[`whenup.c`](whenup.c) is a separate, no-CRT companion for measuring how long
+Windows shell UI takes to open. It doesn't launch, profile, or terminate the
+processes hosting that UI.
+
+```powershell
+.\whenup.exe run
+.\whenup.exe start -n 10 -c
+.\whenup.exe quick-settings -n 5 --close
+.\whenup.exe search -n 5 -c
+.\whenup.exe notification-center -t 1
+```
+
+| Preset | Shortcut | Readiness |
+| --- | --- | --- |
+| `run` | Win+R | Run is visible and foreground |
+| `start` | Tap Win | The Start surface is visible and uncloaked |
+| `quick-settings` | Win+A | Quick Settings is visible and uncloaked |
+| `search` | Win+Q | Search is visible, uncloaked, and foreground |
+| `notification-center` | Win+N | Notification Center is visible, uncloaked, and foreground |
+
+`ReadyUs` is measured from just before injecting the shortcut to observing the
+matching surface. `ComposedUs` additionally waits for the next DWM composition frame. The same
+per-run timeout bounds that wait. Like `wassup`, `whenup` uses WinEvents and a
+periodic window check as a fallback. The timings include input dispatch and
+observation or composition delay, not animation completion or readiness to
+type.
+`ComposedUs` is DWM-composition timed but does not prove that the matched
+surface supplied that particular frame. Repeated trials usually measure opening
+a surface in a warm host.
+
+Run on an interactive Windows 11 desktop with the target closed, and avoid
+interacting with the desktop during measurement. Presets match the shell host
+and window class, which can change across Windows builds. By default the target
+stays open. `-c`/`--close` is required for multiple runs: it dismisses the surface
+with Esc (or a second Win tap for Start) only if focus is still with the
+observed surface or Start's Search host, then waits until the surface is
+closed (Run) or hidden (the other presets) and no longer holds the foreground.
+For Run, `whenup` also waits for the dialog thread to exit. By default, trials
+are spaced at least 100 ms apart after dismissal to avoid measuring immediate
+reopens. `-i N`/`--interval N` sets this gap in milliseconds for any preset.
+The gap is not part of `ReadyUs`.
+A failed trial stops the run. The Markdown table reports `Success`, `Timeout`,
+or `Failure`; a readiness time is retained when dismissal fails after it was
+observed. Failure details go to stderr. Use `-h`/`--help` to list options.
+
 ## Build and test
 
 Run from a Visual Studio Developer PowerShell:
@@ -75,14 +122,17 @@ Run from a Visual Studio Developer PowerShell:
 .\test.ps1
 ```
 
+On an interactive Windows 11 desktop, run `.\shell.ps1` to measure all five
+`whenup` presets.
+
 Package the release executables for the active compiler architecture:
 
 ```powershell
 .\pack.ps1
 ```
 
-This creates `release\wassup-win-x64.zip` and
-`release\minwin-win-x64.zip` for an x64 build, or the corresponding
+This creates `release\wassup-win-x64.zip`, `release\minwin-win-x64.zip`, and
+`release\whenup-win-x64.zip` for an x64 build, or the corresponding
 `win-arm64.zip` files for an ARM64 build.
 
 [`minwin.c`](minwin.c) is the baseline: an extremely minimal no-CRT Windows GUI app with one

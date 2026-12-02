@@ -1,4 +1,4 @@
-$artifacts = @('wassup', 'minwin')
+$artifacts = @('wassup', 'minwin', 'whenup')
 
 Push-Location $PSScriptRoot
 try {
