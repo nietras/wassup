@@ -41,17 +41,6 @@ try {
         throw 'wassup compilation failed.'
     }
 
-    & rc.exe /nologo @resourceOptions /fo whenup.res whenup.rc
-    if (-not $?) {
-        throw 'whenup resource compilation failed.'
-    }
-
-    & cl.exe @compilerOptions whenup.c /link @linkerOptions /SUBSYSTEM:CONSOLE `
-        kernel32.lib user32.lib dwmapi.lib whenup.res
-    if (-not $?) {
-        throw 'whenup compilation failed.'
-    }
-
     & rc.exe /nologo @resourceOptions /fo minwin.res minwin.rc
     if (-not $?) {
         throw 'minwin resource compilation failed.'
